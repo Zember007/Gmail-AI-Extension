@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail AI Leads Collector",
+  "version": "1.0.0",
+  "description": "Автоматический сбор и анализ лидов из Gmail с помощью AI",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "509174363482-ghr0nt3dm2gc902g8h0k9t8kdoe8vcm6.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Gmail AI Leads Collector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["src/popup/*"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ]
+}
